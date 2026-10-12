@@ -1,0 +1,13 @@
+# Claude Code (local only)
+CLAUDE.md
+.claude/
+badger-research-finder-claude-setup.zip
+
+# Secrets and Environment
+.env
+.env.*
+.venv/
+__pycache__/
+node_modules/
+.DS_Store
+
