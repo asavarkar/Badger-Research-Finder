@@ -6,6 +6,7 @@ badger-research-finder-claude-setup.zip
 # Secrets and Environment
 .env
 .env.*
+!.env.example
 .venv/
 __pycache__/
 node_modules/
