@@ -19,6 +19,8 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.mypy]
 strict = true
+# Teaches mypy that Settings() gets its values from environment variables
+plugins = ["pydantic.mypy"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
