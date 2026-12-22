@@ -17,5 +17,16 @@ services:
       timeout: 5s
       retries: 15
 
+  api:
+    # Build the image from backend/Dockerfile
+    build: ./backend
+    env_file: .env
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        # Wait until the db healthcheck passes, not just until it starts
+        condition: service_healthy
+
 volumes:
   pgdata:
