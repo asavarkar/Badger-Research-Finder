@@ -72,7 +72,7 @@ Why:
 
 - **npm**, not pnpm. It ships with Node (no extra install in CI or Docker) and matches every tutorial. pnpm's speed and disk savings matter most with many packages or many projects; this is one app. Can switch later if needed.
 - **Node 24 LTS**, pinned in `.nvmrc` so everyone uses the same version.
-- Created from Vite's `react-ts` template. ESLint comes with it; `tsc --noEmit` checks types.
+- Created from Vite's `react-ts` template. The template now ships **oxlint** instead of ESLint (a faster linter, like ruff for JavaScript); `npm run lint` runs it. `tsc` checks types, with `"strict": true` added to match strict mypy on the backend.
 - M0 frontend is one placeholder page with the project name and the disclaimer. Real screens are M5.
 
 ## Local Database
