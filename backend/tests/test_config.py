@@ -21,3 +21,10 @@ def test_app_does_not_start_without_database_url(
     with pytest.raises(ValidationError, match="database_url"):
         with TestClient(app):
             pass
+
+
+def test_empty_database_url_is_rejected(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("DATABASE_URL", "")
+
+    with pytest.raises(ValidationError, match="database_url"):
+        get_settings()
