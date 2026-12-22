@@ -1,0 +1,32 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    # POSTGRES_USER, POSTGRES_PASSWORD and POSTGRES_DB come from .env
+    env_file: .env
+    ports:
+      # 127.0.0.1 = only this Mac can connect, not other devices on your wifi
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      # $$ means "fill this in inside the container", not from this file.
+      # -h localhost checks the real server, which only starts listening
+      # there after first-time setup is finished.
+      test: ["CMD-SHELL", "pg_isready -h localhost -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 2s
+      timeout: 5s
+      retries: 15
+
+  api:
+    # Build the image from backend/Dockerfile
+    build: ./backend
+    env_file: .env
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        # Wait until the db healthcheck passes, not just until it starts
+        condition: service_healthy
+
+volumes:
+  pgdata:

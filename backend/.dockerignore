@@ -1,0 +1,7 @@
+# Files Docker should never send into the image build
+.venv/
+__pycache__/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+tests/
