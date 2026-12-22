@@ -81,7 +81,7 @@ Why:
 - **Runs in docker-compose** as service `db`. No local Postgres install needed; everyone gets the same version.
 - **Named volume `pgdata`** so data survives `docker compose down`. `docker compose down -v` wipes it for a clean start.
 - **Healthcheck** with `pg_isready`; the `api` service waits until `db` is healthy before starting.
-- **Port 5432** exposed to the host so tools (psql, a DB GUI) can connect.
+- **Port 5432** exposed to the host so tools (psql, a DB GUI) can connect. Bound to `127.0.0.1` only, so other devices on the same wifi can't reach the database.
 - **Connection string** comes from `DATABASE_URL` in `.env`, read by `config.py`. Inside compose the host is `db`, not `localhost`.
 - Local credentials are throwaway values (`brf` / `brf`), but still live only in `.env`, never in code.
 - Settings are checked when the server starts, not on import, so tests that don't use a database don't need `DATABASE_URL`.
