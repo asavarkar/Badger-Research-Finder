@@ -98,7 +98,9 @@ One workflow, `.github/workflows/ci.yml`, runs on every pull request and every p
 
 **backend**: install uv → `uv sync --locked` → `ruff check` → `ruff format --check` → `mypy` → `pytest`
 
-**frontend**: install Node from `.nvmrc` → `npm ci` → `npm run lint` → `tsc --noEmit` → `npm run build`
+**frontend**: install Node from `.nvmrc` → `npm ci` → `npm run lint` → `npm run build`
+
+- No separate `tsc --noEmit` step: the root `tsconfig.json` only points to other config files, so plain `tsc` checks zero files. `npm run build` runs `tsc -b`, which follows those pointers and checks everything.
 
 - `uv sync --locked` and `npm ci` fail if the lockfile is out of date, so "works on my machine" dependency drift is caught.
 - No database in CI yet: M0 has no DB tests. testcontainers arrives in M2.
