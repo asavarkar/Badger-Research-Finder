@@ -4,12 +4,12 @@
 
 M0 is done when all of these pass on a fresh clone:
 
-- [ ] `cp .env.example .env` then `docker compose up` starts Postgres and the API with no errors
-- [ ] `curl localhost:8000/health` returns `{"status": "ok"}`
-- [ ] `CREATE EXTENSION vector;` succeeds in the local database
-- [ ] `cd frontend && npm run dev` shows a placeholder page with the "Not affiliated" disclaimer
-- [ ] `uv run pytest` passes (one test for `/health`)
-- [ ] Opening a PR runs CI, and CI goes red if lint, types, or tests fail
+- [x] `cp .env.example .env` then `docker compose up` starts Postgres and the API with no errors
+- [x] `curl localhost:8000/health` returns `{"status": "ok"}`
+- [x] `CREATE EXTENSION vector;` succeeds in the local database
+- [x] `cd frontend && npm run dev` shows a placeholder page with the "Not affiliated" disclaimer
+- [x] `uv run pytest` passes (one test for `/health`)
+- [x] Opening a PR runs CI, and CI goes red if lint, types, or tests fail
 
 Out of scope for M0: Alembic migrations, database tables, R2, auth, Sentry, deployment.
 
