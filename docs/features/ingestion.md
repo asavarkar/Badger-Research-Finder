@@ -66,6 +66,8 @@ The exact URLs live in one file, `sources.py`, so a moved page is a one-line fix
 | `content_hash` | A SHA-256 fingerprint of the page. Same bytes, same fingerprint |
 | `storage_key` | The saved file's path, such as `faculty/cs/20261227T150405Z-1a2b3c4d.json` |
 
+Each department's records are kept in a `history.json` file beside its saved pages, oldest first. We chose this over using only file names, which would lose the URL and the last-checked date. The database replaces it once the tables exist.
+
 **FacultyRecord:** one person, in the same format for every department.
 
 | Field | Can be blank? | Notes |
@@ -93,7 +95,10 @@ backend/src/brf/pipeline/
 # fetch.py
 async def fetch_page(client: httpx2.AsyncClient, url: str) -> FetchedPage: ...
 async def fetch_sources(
-    sources: list[Source], store: RawStore, max_at_once: int = 4
+    client: httpx2.AsyncClient,  # tests pass one that talks to a fake website
+    sources: list[Source],
+    store: RawStore,
+    max_at_once: int = 4,
 ) -> list[FetchResult]: ...
 def check_page(source: Source, page: FetchedPage) -> None: ...  # raises BadPageError
 
