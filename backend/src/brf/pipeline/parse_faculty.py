@@ -1,5 +1,7 @@
 """Turns a saved page into a list of people. Never uses the internet."""
 
+from collections.abc import Callable
+
 from pydantic import BaseModel
 from selectolax.lexbor import LexborHTMLParser, LexborNode
 
@@ -17,6 +19,20 @@ class FacultyRecord(BaseModel):
     email: str | None = None
     website: str | None = None
     source_url: str
+
+
+class TooFewPeopleError(Exception):
+    """The page has far fewer people than usual, so its layout probably changed."""
+
+
+def parse_faculty(body: bytes, source: Source) -> list[FacultyRecord]:
+    """Read a page with the right parser, and refuse a suspiciously short list."""
+    people = PARSERS[source.kind](body, source)
+    if len(people) < source.min_people:
+        raise TooFewPeopleError(
+            f"found {len(people)} people, expected at least {source.min_people}"
+        )
+    return people
 
 
 def parse_aos(body: bytes, source: Source) -> list[FacultyRecord]:
@@ -65,3 +81,9 @@ def first_link(row: LexborNode, start: str) -> str | None:
     """The first contact link that begins with `start`, or None."""
     link = row.css_first(f'td.aos-table-contact a[href^="{start}"]')
     return link.attributes["href"] if link else None
+
+
+# Which parser reads which kind of source.
+PARSERS: dict[str, Callable[[bytes, Source], list[FacultyRecord]]] = {
+    "aos_html": parse_aos,
+}
