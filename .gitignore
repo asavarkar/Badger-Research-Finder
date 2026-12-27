@@ -12,3 +12,5 @@ __pycache__/
 node_modules/
 .DS_Store
 
+# Pages saved by the pipeline
+backend/data/
